@@ -13,6 +13,7 @@ class GameWindow:
         self.offset_y = 0
 
         self.drag_threshold = 2  # пикселей
+        self.clamp_to_screen()
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -48,6 +49,16 @@ class GameWindow:
     def on_click(self):
         """Метод для переопределения в дочерних классах"""
         pass
+
+    def clamp_to_screen(self):
+        screen = pygame.display.get_surface()
+        if not screen:
+            return
+
+        sw, sh = screen.get_size()
+
+        self.rect.x = max(0, min(self.rect.x, sw - self.rect.width))
+        self.rect.y = max(0, min(self.rect.y, sh - self.rect.height))
 
     def draw(self, surface):
         pygame.draw.rect(surface, (50, 50, 50), self.rect)  # фон окна

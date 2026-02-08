@@ -27,6 +27,7 @@ class GeneratorWindow(GameWindow):
     def on_click(self):
         self.power = min(100, self.power + 10)
         self.data["generator_state"] = self.power
+        self.signal_bus.emit("log", message="ГЕНЕРАТОР ОБНОВЛЕН")
 
     def draw(self, surface):
         super().draw(surface)

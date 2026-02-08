@@ -5,11 +5,12 @@ from Wupgrades import UpgradesWindow
 from Wcomputers import ComputersWindow
 from Wscan import ScannerWindow
 from Wmoney import MoneyWindow
+from Wterminal import TerminalWindow
 from signals import SignalBus
 
 
 pygame.init()
-screen = pygame.display.set_mode((1020, 600))
+screen = pygame.display.set_mode((1020, 700))
 clock = pygame.time.Clock()
 pygame.display.set_caption("Project virus")
 img = pygame.image.load("resources/icon.svg")
@@ -35,7 +36,7 @@ windows = {
     "generator": GeneratorWindow(data["positions"]["generator"][0], data["positions"]["generator"][1], data, signal_bus),
 }
 Money_Window = MoneyWindow(data["positions"]["coins"][0], data["positions"]["coins"][1], data)
-
+terminal = TerminalWindow(data["positions"]["terminal"][0], data["positions"]["terminal"][1], data, signal_bus)
 
 def check_connection(win_a, win_b):
     if win_a is None or win_b is None:
@@ -68,12 +69,13 @@ while running:
             if w:
                 w.handle_event(event)
         Money_Window.handle_event(event)
+        terminal.handle_event(event)
 
     for w in windows.values():
         if w and hasattr(w, "update"):
             w.update()
     Money_Window.update()
-
+    Money_Window.update()
     # Отрисовка
     screen.fill(BG)
 
@@ -94,7 +96,7 @@ while running:
         if w:
             w.draw(screen)
     Money_Window.draw(screen)
-
+    terminal.draw(screen)
     pygame.display.flip()
     clock.tick(60)
 

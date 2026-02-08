@@ -26,7 +26,8 @@ default_data = {
         "hosts": [300, 50],
         "upgrades": [550, 50],
         "generator": [800, 150],
-        "coins": [50, 50]
+        "coins": [50, 50],
+        "terminal": [50, 400]
     },
     "upgrades": {
         "scan_speed": {
