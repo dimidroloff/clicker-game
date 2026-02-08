@@ -2,10 +2,13 @@ from window_class import GameWindow
 import pygame, random
 
 class GeneratorWindow(GameWindow):
-    def __init__(self, x, y, data):
+    def __init__(self, x, y, data, signal_bus):
         super().__init__(x, y, 200, 150, "Генератор")
         self.data = data
+        self.signal_bus = signal_bus
         self.power = self.data.get("generator_state", 100)
+
+        self.signal_bus.subscribe("reduce_generator", self.reduse_power)
 
     def update(self):
         if random.randint(0, 100) < self.data["upgrades"]["generator_stability"]["value"]:
@@ -14,9 +17,12 @@ class GeneratorWindow(GameWindow):
                 self.power = 0
 
         self.data["generator_state"] = self.power
-        print(self.rect.x)
         self.data["positions"]["generator"][0] = self.rect.x
         self.data["positions"]["generator"][1] = self.rect.y
+
+    def reduse_power(self, value):
+        self.power = max(0, self.power - value)
+        self.data["generator_state"] = self.power
 
     def on_click(self):
         self.power = min(100, self.power + 10)

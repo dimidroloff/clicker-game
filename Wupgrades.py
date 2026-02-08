@@ -2,9 +2,10 @@ from window_class import GameWindow
 import pygame
 
 class UpgradesWindow(GameWindow):
-    def __init__(self, x, y, data):
+    def __init__(self, x, y, data, signal_bus):
         super().__init__(x, y, 200, 350, "Улучшения")
         self.data = data
+        self.signal_bus = signal_bus
         if self.data["generator_state"] > 0:
             self.power = True
         else:

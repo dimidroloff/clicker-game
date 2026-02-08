@@ -5,6 +5,7 @@ from Wupgrades import UpgradesWindow
 from Wcomputers import ComputersWindow
 from Wscan import ScannerWindow
 from Wmoney import MoneyWindow
+from signals import SignalBus
 
 
 pygame.init()
@@ -17,6 +18,7 @@ pygame.display.set_icon(img)
 pcsSP = pygame.sprite.Group()
 
 data = load_data()
+signal_bus = SignalBus()
 
 BG = (20, 20, 20)
 WHITE = (220, 220, 220)
@@ -27,10 +29,10 @@ MAX_DISTANCE_X = 300
 MAX_DISTANCE_Y = 100
 # Создаём окна
 windows = {
-    "scanner": ScannerWindow(data["positions"]["scanner"][0], data["positions"]["scanner"][1], data),
-    "hosts": ComputersWindow(data["positions"]["hosts"][0], data["positions"]["hosts"][1], data),
-    "upgrades": UpgradesWindow(data["positions"]["upgrades"][0], data["positions"]["upgrades"][1], data),
-    "generator": GeneratorWindow(data["positions"]["generator"][0], data["positions"]["generator"][1], data),
+    "scanner": ScannerWindow(data["positions"]["scanner"][0], data["positions"]["scanner"][1], data, signal_bus),
+    "hosts": ComputersWindow(data["positions"]["hosts"][0], data["positions"]["hosts"][1], data, signal_bus),
+    "upgrades": UpgradesWindow(data["positions"]["upgrades"][0], data["positions"]["upgrades"][1], data, signal_bus),
+    "generator": GeneratorWindow(data["positions"]["generator"][0], data["positions"]["generator"][1], data, signal_bus),
 }
 Money_Window = MoneyWindow(data["positions"]["coins"][0], data["positions"]["coins"][1], data)
 

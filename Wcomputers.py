@@ -4,9 +4,10 @@ import pygame
 
 
 class ComputersWindow(GameWindow):
-    def __init__(self, x, y, data):
+    def __init__(self, x, y, data, signal_bus):
         super().__init__(x, y, 200, 350, "Компьютер(ы)")
         self.data = data
+        self.signal_bus = signal_bus
         self.pcs = []
         if self.data["generator_state"] > 0:
             self.power = True
