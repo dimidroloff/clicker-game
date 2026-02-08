@@ -19,6 +19,7 @@ pygame.display.set_icon(img)
 pcsSP = pygame.sprite.Group()
 
 data = load_data()
+data["open"] += 1
 signal_bus = SignalBus()
 
 BG = (20, 20, 20)
@@ -37,6 +38,8 @@ windows = {
 }
 Money_Window = MoneyWindow(data["positions"]["coins"][0], data["positions"]["coins"][1], data)
 terminal = TerminalWindow(data["positions"]["terminal"][0], data["positions"]["terminal"][1], data, signal_bus)
+
+
 
 def check_connection(win_a, win_b):
     if win_a is None or win_b is None:

@@ -22,19 +22,87 @@ class TerminalWindow(GameWindow):
 
         # стартовое сообщение
         self.print("SYSTEM READY.")
+        if data["open"] == 1:
+            signal_bus.emit(
+                "log",
+                message="""
+Добро пожаловать, оператор.
 
+Вы получили доступ к экспериментальному комплексу
+по анализу и локализации цифровых угроз.
+
+Ваша задача — находить и извлекать вредоносные процессы
+с подключённых компьютеров.
+
+ОСНОВНЫЕ МОДУЛИ:
+• Генератор — источник питания всей системы.
+  Без энергии модули не работают.
+
+• Сканер — запускает поиск угроз.
+  Чем быстрее сканирование, тем выше ваша эффективность.
+
+• Компьютеры — рабочие узлы.
+  Красный узел заражён.
+  Клик по заражённому узлу извлекает вирус
+  и переводит его в безопасное состояние.
+
+• Апгрейды — улучшения системы.
+  Некоторые модули становятся доступны
+  только после расширения инфраструктуры.
+
+ВАЖНО:
+• При отключении питания активные процессы сбрасываются.
+• Система нестабильна. Следите за показателями.
+
+ТЕРМИНАЛ:
+Этот терминал используется для обучения,
+диагностики и сообщений системы.
+Некоторые события могут быть зафиксированы
+без вашего прямого участия.
+
+Удачи, оператор.""")
+
+            if data["open"] == 1:
+                signal_bus.emit(
+                    "log",
+                    message="Этот терминал используется ТОЛЬКО для сообщений системы.")
 
     def print(self, text):
-        for line in text.split("\n"):
-            self.lines.append(line)
+        max_width = self.rect.width - 20  # отступы слева/справа
+
+        for raw_line in text.split("\n"):
+            wrapped = self.wrap_text(raw_line, max_width)
+            self.lines.extend(wrapped)
 
         self.lines = self.lines[-self.max_lines:]
 
+        # если пользователь внизу — оставляем автоскролл
         if self.scroll == 0:
-            self.scroll = 0  # остаёмся внизу
+            self.scroll = 0
 
     def on_log(self, message):
         self.print(message)
+
+    def wrap_text(self, text, max_width):
+        words = text.split(" ")
+        lines = []
+        current_line = ""
+
+        for word in words:
+            test_line = current_line + (" " if current_line else "") + word
+            width, _ = self.font.size(test_line)
+
+            if width <= max_width:
+                current_line = test_line
+            else:
+                if current_line:
+                    lines.append(current_line)
+                current_line = word
+
+        if current_line:
+            lines.append(current_line)
+
+        return lines
 
     def handle_event(self, event):
         super().handle_event(event)

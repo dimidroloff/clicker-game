@@ -93,6 +93,7 @@ class ComputersWindow(GameWindow):
 
                 if pc_rect.collidepoint(event.pos) and pc.infected:
                     value = self.data["upgrades"]["virus_coast"]["value"]
+                    self.data["count_viruses"] += 1
                     self.data["coins"] += value
                     pc.infected = False
 

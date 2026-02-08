@@ -5,10 +5,12 @@ SAVE_FILE = "save.json"
 
 # данные по умолчанию
 default_data = {
+    "open": 0,
     "coins": 0,
     "rebirths": 0,
-    "end": 0.5,
+    "end": 300,
     "generator_state": 100,
+
     "count_viruses": 0,
     "scanner": {
         "active": False,
