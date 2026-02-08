@@ -51,14 +51,13 @@ class ScannerWindow(GameWindow):
         self.data["scanner"]["timer"] = 0
 
         self.signal_bus.emit(
+            "scan_complete"
+        )
+
+        self.signal_bus.emit(
             "reduce_generator",
             value=5
         )
-
-        # СИГНАЛ в окно компьютеров
-        # self.data["count_viruses"] += 1
-        print("OK")
-        # позже можно заменить на метод hosts_window.on_scan_complete()
 
     def draw(self, surface):
         super().draw(surface)

@@ -70,7 +70,7 @@ default_data = {
             "addToValueAfterBuy": 1,
             "price": 100,
             "addToPriceAfterBuy": 100,
-            "maxLVL": 29,
+            "maxLVL": 28,
             "open": True
         },
         "virus_chance": {

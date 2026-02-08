@@ -2,30 +2,48 @@ import pygame
 
 class GameWindow:
     def __init__(self, x, y, w, h, title="Window"):
-
-        self.rect = pygame.Rect(x if 1020 - 200 > x > 0 else 0, y if 600 > y > 0 else 0, w, h)
+        self.rect = pygame.Rect(x, y, w, h)
         self.title = title
+
         self.dragging = False
+        self.mouse_down = False
+
+        self.start_mouse_pos = (0, 0)
         self.offset_x = 0
         self.offset_y = 0
 
+        self.drag_threshold = 2  # пикселей
+
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
-            if self.rect.collidepoint(event.pos):
-                # ПКМ - взаимодействие с окном
-                if event.button == 1:  # ЛКМ
-                    self.on_click()
-                self.dragging = True
+            if event.button == 1 and self.rect.collidepoint(event.pos):
+                self.mouse_down = True
+                self.start_mouse_pos = event.pos
                 self.offset_x = self.rect.x - event.pos[0]
                 self.offset_y = self.rect.y - event.pos[1]
 
-        elif event.type == pygame.MOUSEBUTTONUP:
-            self.dragging = False
-
         elif event.type == pygame.MOUSEMOTION:
-            if self.dragging:
-                self.rect.x = event.pos[0] + self.offset_x
-                self.rect.y = event.pos[1] + self.offset_y
+            if self.mouse_down:
+                dx = abs(event.pos[0] - self.start_mouse_pos[0])
+                dy = abs(event.pos[1] - self.start_mouse_pos[1])
+
+                if dx > self.drag_threshold or dy > self.drag_threshold:
+                    self.dragging = True
+
+                if self.dragging:
+                    self.rect.x = event.pos[0] + self.offset_x
+                    self.rect.y = event.pos[1] + self.offset_y
+
+        elif event.type == pygame.MOUSEBUTTONUP:
+            if event.button == 1:
+                if self.mouse_down and not self.dragging:
+                    # ЭТО КЛИК
+                    self.on_click()
+
+                # сброс
+                self.mouse_down = False
+                self.dragging = False
+
 
     def on_click(self):
         """Метод для переопределения в дочерних классах"""
