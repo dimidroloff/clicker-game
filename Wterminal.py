@@ -1,3 +1,4 @@
+from variables import colors
 from window_class import GameWindow
 import pygame
 
@@ -40,7 +41,10 @@ class TerminalWindow(GameWindow):
 
         # скролл колесом
         if event.type == pygame.MOUSEWHEEL:
-            self.scroll -= event.y
+
+            if not self.rect.collidepoint(pygame.mouse.get_pos()):
+                return
+            self.scroll += event.y
 
             total_lines = len(self.lines)
             line_height = self.font.get_height()
@@ -93,6 +97,9 @@ class TerminalWindow(GameWindow):
 
     def draw(self, surface):
         super().draw(surface)
+
+        if self.rect.collidepoint(pygame.mouse.get_pos()):
+            pygame.draw.rect(surface, colors["selected_window"], self.rect, 2)
 
         clip_rect = pygame.Rect(
             self.rect.x + 5,

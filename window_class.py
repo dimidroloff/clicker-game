@@ -1,5 +1,8 @@
 import pygame
 
+from variables import colors
+
+
 class GameWindow:
     def __init__(self, x, y, w, h, title="Window"):
         self.rect = pygame.Rect(x, y, w, h)
@@ -62,7 +65,7 @@ class GameWindow:
 
     def draw(self, surface):
         pygame.draw.rect(surface, (50, 50, 50), self.rect)  # фон окна
-        pygame.draw.rect(surface, (200, 200, 200), self.rect, 2)  # рамка
+        pygame.draw.rect(surface, colors["unselected_window"], self.rect, 2)  # рамка
         font = pygame.font.SysFont(None, 24)
         text = font.render(self.title, True, (255, 255, 255))
         surface.blit(text, (self.rect.x + 5, self.rect.y + 5))

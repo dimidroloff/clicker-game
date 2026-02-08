@@ -1,3 +1,4 @@
+from variables import colors
 from window_class import GameWindow
 import pygame, random
 
@@ -31,6 +32,8 @@ class GeneratorWindow(GameWindow):
 
     def draw(self, surface):
         super().draw(surface)
+        if self.rect.collidepoint(pygame.mouse.get_pos()):
+            pygame.draw.rect(surface, colors["selected_window"], self.rect, 2)
         font = pygame.font.SysFont(None, 35)
         text = font.render(f"Power: {round(self.power, 2)}", True, (0, 255, 0))
         surface.blit(text, (self.rect.x + 5, self.rect.y + 30))

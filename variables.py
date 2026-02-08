@@ -1,3 +1,8 @@
+colors = {
+    "selected_window": (200, 200, 200),
+    "unselected_window": (80, 80, 80)
+}
+
 events = {
     "rb0": {
         35: "off_generator",

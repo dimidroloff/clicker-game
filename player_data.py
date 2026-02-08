@@ -24,10 +24,10 @@ default_data = {
     "positions": {
         "scanner": [50, 200],
         "hosts": [300, 50],
-        "upgrades": [550, 50],
+        "upgrades": [535, 50],
         "generator": [800, 150],
         "coins": [50, 50],
-        "terminal": [50, 400]
+        "terminal": [50, 450]
     },
     "upgrades": {
         "scan_speed": {
@@ -43,7 +43,7 @@ default_data = {
         },
         "virus_coast": {
             "name": "Стоимость одного вируса",
-            "description": "Увеличивает выручку за одного вируса",
+            "description": "+ деньги за одного вируса",
             "level": 0,
             "value": 1,
             "addToValueAfterBuy": 1,
@@ -54,7 +54,7 @@ default_data = {
         },
         "generator_stability": {
             "name": "Стабильность генератора",
-            "description": "Уменьшает шанс потратить заряд генератора в ед. времени",
+            "description": "живучесть генератора",
             "level": 0,
             "value": 100,
             "addToValueAfterBuy": -5,
@@ -65,7 +65,7 @@ default_data = {
         },
         "count_pc": {
             "name": "Кол-во компьютеров",
-            "description": "Увеличивает количество компьютеров, уменьшает шанс найти вирус",
+            "description": "+ кол-во компов",
             "level": 0,
             "value": 1,
             "addToValueAfterBuy": 1,
@@ -76,7 +76,7 @@ default_data = {
         },
         "virus_chance": {
             "name": "Шанс найти вирус",
-            "description": "Увеличивает шанс найти вирус на 1 компьютер",
+            "description": "БОЛЬШЕ ВИРУСОВ!",
             "level": 0,
             "value": 50,
             "addToValueAfterBuy": 5,
