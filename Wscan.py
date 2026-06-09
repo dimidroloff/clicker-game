@@ -29,6 +29,7 @@ class ScannerWindow(GameWindow):
         if not self.data["scanner"]["active"]:
             self.data["scanner"]["active"] = True
             self.data["scanner"]["timer"] = 0
+            self.signal_bus.emit("sound", name="click")
 
     def update(self):
         self.data["positions"]["scanner"][0] = self.rect.x

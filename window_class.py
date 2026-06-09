@@ -7,6 +7,7 @@ class GameWindow:
     def __init__(self, x, y, w, h, title="Window"):
         self.rect = pygame.Rect(x, y, w, h)
         self.title = title
+        self.visual_offset = (0, 0)
 
         self.dragging = False
         self.mouse_down = False
@@ -64,8 +65,9 @@ class GameWindow:
         self.rect.y = max(0, min(self.rect.y, sh - self.rect.height))
 
     def draw(self, surface):
-        pygame.draw.rect(surface, (50, 50, 50), self.rect)  # фон окна
-        pygame.draw.rect(surface, colors["unselected_window"], self.rect, 2)  # рамка
+        rect = self.rect.move(self.visual_offset)
+        pygame.draw.rect(surface, (50, 50, 50), rect)  # фон окна
+        pygame.draw.rect(surface, colors["unselected_window"], rect, 2)  # рамка
         font = pygame.font.SysFont(None, 24)
         text = font.render(self.title, True, (255, 255, 255))
-        surface.blit(text, (self.rect.x + 5, self.rect.y + 5))
+        surface.blit(text, (rect.x + 5, rect.y + 5))

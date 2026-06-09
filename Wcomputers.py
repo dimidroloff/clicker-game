@@ -92,6 +92,7 @@ class ComputersWindow(GameWindow):
                 pc_rect = pc.get_rect(self.rect)
 
                 if pc_rect.collidepoint(event.pos) and pc.infected:
+                    self.signal_bus.emit("sound", name="click")
                     value = self.data["upgrades"]["virus_coast"]["value"]
                     self.data["count_viruses"] += 1
                     self.data["coins"] += value

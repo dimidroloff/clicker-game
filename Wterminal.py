@@ -59,6 +59,7 @@ class TerminalWindow(GameWindow):
 диагностики и сообщений системы.
 Некоторые события могут быть зафиксированы
 без вашего прямого участия.
+Список команд - help
 
 Удачи, оператор.""")
 
@@ -68,6 +69,7 @@ class TerminalWindow(GameWindow):
                     message="Этот терминал используется ТОЛЬКО для сообщений системы.")
 
     def print(self, text):
+        self.signal_bus.emit("sound", name="type")
         max_width = self.rect.width - 20  # отступы слева/справа
 
         for raw_line in text.split("\n"):
@@ -75,6 +77,8 @@ class TerminalWindow(GameWindow):
             self.lines.extend(wrapped)
 
         self.lines = self.lines[-self.max_lines:]
+
+
 
         # если пользователь внизу — оставляем автоскролл
         if self.scroll == 0:
@@ -150,7 +154,7 @@ class TerminalWindow(GameWindow):
         cmd = cmd.lower()
 
         if cmd == "help":
-            self.print("commands: help, status, clear")
+            self.print("commands: help, status, clear, volume")
 
         elif cmd == "status":
             self.print(f"Power: {round(self.data['generator_state'], 2)}")
@@ -158,6 +162,23 @@ class TerminalWindow(GameWindow):
 
         elif cmd == "clear":
             self.lines.clear()
+
+        elif cmd == "volume":
+            self.print(f"Громкость - {self.data['volume']}")
+            self.print("Что бы изменить громкость напишите значение через пробел (volume <music 0-100> <sfx 0-100>)")
+
+
+        elif cmd.startswith("volume"):
+            try:
+                _, m, s = cmd.split()
+                self.data["audio"]["music_volume"] = max(0, min(int(m) / 100, 1))
+                self.data["audio"]["sfx_volume"] = max(0, min(int(s) / 100, 1))
+                self.signal_bus.emit("log", message="AUDIO SETTINGS UPDATED.")
+
+            except:
+                self.print("Usage: volume <music 0-1> <sfx 0-1>")
+            self.signal_bus.emit("upd_sound")
+
 
         else:
             self.print("Unknown command")

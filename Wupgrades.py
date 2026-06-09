@@ -52,13 +52,16 @@ class UpgradesWindow(GameWindow):
         upg = self.data["upgrades"][key]
 
         if upg["level"] >= upg["maxLVL"]:
+            self.signal_bus.emit("sound", name="err")
             return
 
         if self.data["coins"] < upg["price"]:
+            self.signal_bus.emit("sound", name="err")
             return
 
         # списываем деньги
         self.data["coins"] -= upg["price"]
+        self.signal_bus.emit("sound", name="type")
 
         # повышаем уровень
         upg["level"] += 1
@@ -87,6 +90,7 @@ class UpgradesWindow(GameWindow):
                 rect = item.get_rect(self.rect)
                 if rect.collidepoint(event.pos):
                     self.try_buy(item.key)
+
 
     def update(self):
         self.data["positions"]["upgrades"][0] = self.rect.x

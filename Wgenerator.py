@@ -8,8 +8,12 @@ class GeneratorWindow(GameWindow):
         self.data = data
         self.signal_bus = signal_bus
         self.power = self.data.get("generator_state", 100)
+        self.job = True
+        self.breacked = False
 
         self.signal_bus.subscribe("reduce_generator", self.reduse_power)
+        self.signal_bus.subscribe("break_generator", self.break_g)
+        self.signal_bus.subscribe("repair_generator", self.repair_g)
 
     def update(self):
         if random.randint(0, 100) < self.data["upgrades"]["generator_stability"]["value"]:
@@ -20,15 +24,36 @@ class GeneratorWindow(GameWindow):
         self.data["generator_state"] = self.power
         self.data["positions"]["generator"][0] = self.rect.x
         self.data["positions"]["generator"][1] = self.rect.y
+        if self.job and self.power <= 0:
+            self.signal_bus.emit("sound", name="nopower")
+            self.job = False
+        if self.power > 0:
+            self.job = True
+
 
     def reduse_power(self, value):
         self.power = max(0, self.power - value)
         self.data["generator_state"] = self.power
 
+    def break_g(self):
+        self.breacked = True
+        self.signal_bus.emit("log", message="WARNING: THE GENERATOR IS BROKEN")
+
+    def repair_g(self):
+        self.breacked = False
+        self.signal_bus.emit("log", message="THE GENERATOR IS FIXED")
+
+
     def on_click(self):
-        self.power = min(100, self.power + 10)
-        self.data["generator_state"] = self.power
-        self.signal_bus.emit("log", message="ГЕНЕРАТОР ОБНОВЛЕН")
+        if not self.breacked:
+            self.power = min(100, self.power + 10)
+            self.data["generator_state"] = self.power
+            # self.signal_bus.emit("log", message="ГЕНЕРАТОР ОБНОВЛЕН")
+            self.signal_bus.emit("sound", name="energyclick")
+        else:
+            self.signal_bus.emit("log", message="ERR")
+            self.signal_bus.emit("sound", name="err")
+
 
     def draw(self, surface):
         super().draw(surface)

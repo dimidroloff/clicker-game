@@ -1,3 +1,5 @@
+import random
+
 import pygame
 from player_data import load_data, save_data
 from Wgenerator import GeneratorWindow
@@ -7,7 +9,9 @@ from Wscan import ScannerWindow
 from Wmoney import MoneyWindow
 from Wterminal import TerminalWindow
 from signals import SignalBus
-
+from events import EventsManager
+from sounds import AudioManager
+from variables import colors
 
 pygame.init()
 screen = pygame.display.set_mode((1020, 700))
@@ -22,7 +26,6 @@ data = load_data()
 data["open"] += 1
 signal_bus = SignalBus()
 
-BG = (20, 20, 20)
 WHITE = (220, 220, 220)
 GREEN = (0, 255, 0)
 RED = (255, 50, 50)
@@ -38,7 +41,21 @@ windows = {
 }
 Money_Window = MoneyWindow(data["positions"]["coins"][0], data["positions"]["coins"][1], data)
 terminal = TerminalWindow(data["positions"]["terminal"][0], data["positions"]["terminal"][1], data, signal_bus)
+events_manager = EventsManager(data, signal_bus)
 
+pygame.mixer.init()
+audio = AudioManager(data, signal_bus)
+
+audio.load_sound("type", "resources/type.mp3")
+audio.load_sound("energyclick", "resources/energyclick.wav")
+audio.load_sound("err", "resources/err.mp3")
+audio.load_sound("Boom", "resources/Boom.wav")
+audio.load_sound("nopower", "resources/nopower.mp3")
+audio.load_sound("rb", "resources/Rebirth.wav")
+audio.load_sound("click", "resources/click.wav")
+
+
+audio.play_music("resources/ambient1.mp3")
 
 
 def check_connection(win_a, win_b):
@@ -66,8 +83,14 @@ running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            save_data(data)
-            running = False
+            if data["event"]:
+                signal_bus.emit(
+                    "log",
+                    message="WARNING: Вы что то чувствуете"
+                )
+            else:
+                save_data(data)
+                running = False
         for w in windows.values():
             if w:
                 w.handle_event(event)
@@ -79,8 +102,15 @@ while running:
             w.update()
     Money_Window.update()
     Money_Window.update()
+    events_manager.update()
+
     # Отрисовка
-    screen.fill(BG)
+    screen.fill(colors["background"])
+
+    if events_manager.active_event == "shake":
+        dark = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+        dark.fill((0, 0, 0, events_manager.dark_alpha))
+        screen.blit(dark, (0, 0))
 
     # Соединения
     last_connect = True
@@ -93,6 +123,19 @@ while running:
         generator_tru = True if data["generator_state"] else False
         draw_connection(screen, a, b, active, generator_tru, last_connect)
         last_connect = active if last_connect else False
+
+    offset = (0, 0)
+    if events_manager.active_event == "shake":
+        offset = (
+            random.randint(-events_manager.shake_power, events_manager.shake_power),
+            random.randint(-events_manager.shake_power, events_manager.shake_power)
+        )
+
+    for w in windows.values():
+        w.visual_offset = offset
+
+    Money_Window.visual_offset = offset
+    terminal.visual_offset = offset
 
     # окна
     for w in windows.values():

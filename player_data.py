@@ -10,7 +10,11 @@ default_data = {
     "rebirths": 0,
     "end": 300,
     "generator_state": 100,
-
+    "audio": {
+        "music_volume": 0.3,
+        "sfx_volume": 0.6
+    },
+    "event": False,
     "count_viruses": 0,
     "scanner": {
         "active": False,
