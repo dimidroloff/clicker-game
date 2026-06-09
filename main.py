@@ -26,6 +26,18 @@ data = load_data()
 data["open"] += 1
 signal_bus = SignalBus()
 
+from rebirth import RebirthManager
+
+rebirth_manager = RebirthManager(
+    data,
+    signal_bus
+)
+
+signal_bus.subscribe(
+    "rebirth",
+    lambda: rebirth_manager.do_rebirth()
+)
+
 WHITE = (220, 220, 220)
 GREEN = (0, 255, 0)
 RED = (255, 50, 50)
@@ -100,7 +112,6 @@ while running:
     for w in windows.values():
         if w and hasattr(w, "update"):
             w.update()
-    Money_Window.update()
     Money_Window.update()
     events_manager.update()
 

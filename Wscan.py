@@ -53,13 +53,14 @@ class ScannerWindow(GameWindow):
         self.data["scanner"]["timer"] = 0
 
         self.signal_bus.emit(
-            "scan_complete"
+            "rare_scan_complete"
         )
 
         self.signal_bus.emit(
             "reduce_generator",
             value=5
         )
+
 
     def draw(self, surface):
         super().draw(surface)

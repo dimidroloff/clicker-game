@@ -8,6 +8,7 @@ default_data = {
     "open": 0,
     "coins": 0,
     "rebirths": 0,
+    "rebirth_cost": 1000,
     "end": 300,
     "generator_state": 100,
     "audio": {
@@ -35,63 +36,136 @@ default_data = {
         "coins": [50, 50],
         "terminal": [50, 450]
     },
-    "upgrades": {
-        "scan_speed": {
-            "name": "Скорость сканирования",
-            "description": "Уменьшает время сканирования",
-            "level": 0,
-            "value": 5,
-            "addToValueAfterBuy": 1.05,  # / Если покупется, то нужно не прибавлять а делить
-            "price": 5,
-            "addToPriceAfterBuy": 5,
-            "maxLVL": 100,
-            "open": True
-        },
-        "virus_coast": {
-            "name": "Стоимость одного вируса",
-            "description": "+ деньги за одного вируса",
-            "level": 0,
-            "value": 1,
-            "addToValueAfterBuy": 1,
-            "price": 10,
-            "addToPriceAfterBuy": 5,
-            "maxLVL": 100,
-            "open": True
-        },
-        "generator_stability": {
-            "name": "Стабильность генератора",
-            "description": "живучесть генератора",
-            "level": 0,
-            "value": 100,
-            "addToValueAfterBuy": -5,
-            "price": 100,
-            "addToPriceAfterBuy": 100,
-            "maxLVL": 18,
-            "open": True
-        },
-        "count_pc": {
-            "name": "Кол-во компьютеров",
-            "description": "+ кол-во компов",
-            "level": 0,
-            "value": 1,
-            "addToValueAfterBuy": 1,
-            "price": 100,
-            "addToPriceAfterBuy": 100,
-            "maxLVL": 28,
-            "open": True
-        },
-        "virus_chance": {
-            "name": "Шанс найти вирус",
-            "description": "БОЛЬШЕ ВИРУСОВ!",
-            "level": 0,
-            "value": 50,
-            "addToValueAfterBuy": 5,
-            "price": 100,
-            "addToPriceAfterBuy": 50,
-            "maxLVL": 9,
-            "open": False
-        }
+    # "upgrades": {
+    #     "scan_speed": {
+    #         "name": "Скорость сканирования",
+    #         "description": "Уменьшает время сканирования",
+    #         "level": 0,
+    #         "value": 5,
+    #         "addToValueAfterBuy": 1.05,  # / Если покупется, то нужно не прибавлять а делить
+    #         "price": 5,
+    #         "addToPriceAfterBuy": 5,
+    #         "maxLVL": 100,
+    #         "open": True
+    #     },
+    #     "virus_coast": {
+    #         "name": "Стоимость одного вируса",
+    #         "description": "+ деньги за одного вируса",
+    #         "level": 0,
+    #         "value": 1,
+    #         "addToValueAfterBuy": 1,
+    #         "price": 10,
+    #         "addToPriceAfterBuy": 5,
+    #         "maxLVL": 100,
+    #         "open": True
+    #     },
+    #     "generator_stability": {
+    #         "name": "Стабильность генератора",
+    #         "description": "живучесть генератора",
+    #         "level": 0,
+    #         "value": 100,
+    #         "addToValueAfterBuy": -5,
+    #         "price": 100,
+    #         "addToPriceAfterBuy": 100,
+    #         "maxLVL": 18,
+    #         "open": True
+    #     },
+    #     "count_pc": {
+    #         "name": "Кол-во компьютеров",
+    #         "description": "+ кол-во компов",
+    #         "level": 0,
+    #         "value": 1,
+    #         "addToValueAfterBuy": 1,
+    #         "price": 100,
+    #         "addToPriceAfterBuy": 100,
+    #         "maxLVL": 28,
+    #         "open": True
+    #     },
+    #     "virus_chance": {
+    #         "name": "Шанс найти вирус",
+    #         "description": "БОЛЬШЕ ВИРУСОВ!",
+    #         "level": 0,
+    #         "value": 50,
+    #         "addToValueAfterBuy": 5,
+    #         "price": 100,
+    #         "addToPriceAfterBuy": 50,
+    #         "maxLVL": 9,
+    #         "open": False
+    #     }
+    # }
+"upgrades": {
+    "scan_speed": {
+        "name": "Скорость сканирования",
+        "description": "Уменьшает время сканирования",
+        "level": 0,
+        "value": 5,
+        "addToValueAfterBuy": 1.08,
+        "price": 20,
+        "addToPriceAfterBuy": 20,
+        "maxLVL": 50,
+        "open": True
+    },
+
+    "virus_coast": {
+        "name": "Стоимость одного вируса",
+        "description": "+ деньги за одного вируса",
+        "level": 0,
+        "value": 1,
+        "addToValueAfterBuy": 1,
+        "price": 30,
+        "addToPriceAfterBuy": 25,
+        "maxLVL": 50,
+        "open": True
+    },
+
+    "generator_stability": {
+        "name": "Стабильность генератора",
+        "description": "живучесть генератора",
+        "level": 0,
+        "value": 100,
+        "addToValueAfterBuy": -5,
+        "price": 150,
+        "addToPriceAfterBuy": 150,
+        "maxLVL": 18,
+        "open": True
+    },
+
+    "count_pc": {
+        "name": "Кол-во компьютеров",
+        "description": "+ кол-во компов",
+        "level": 0,
+        "value": 1,
+        "addToValueAfterBuy": 1,
+        "price": 200,
+        "addToPriceAfterBuy": 250,
+        "maxLVL": 15,
+        "open": True
+    },
+
+    "virus_chance": {
+        "name": "Шанс найти вирус",
+        "description": "БОЛЬШЕ ВИРУСОВ!",
+        "level": 0,
+        "value": 50,
+        "addToValueAfterBuy": 5,
+        "price": 300,
+        "addToPriceAfterBuy": 150,
+        "maxLVL": 10,
+        "open": False
+    },
+
+    "rebirth": {
+        "name": "Перерождение",
+        "description": "Начать новый цикл",
+        "level": 0,
+        "value": 0,
+        "addToValueAfterBuy": 0,
+        "price": 1000,
+        "addToPriceAfterBuy": 1000,
+        "maxLVL": 999,
+        "open": False
     }
+}
 }
 
 

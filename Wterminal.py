@@ -163,25 +163,26 @@ class TerminalWindow(GameWindow):
         elif cmd == "clear":
             self.lines.clear()
 
+
         elif cmd == "volume":
-            self.print(f"Громкость - {self.data['volume']}")
-            self.print("Что бы изменить громкость напишите значение через пробел (volume <music 0-100> <sfx 0-100>)")
+
+            music = int(self.data["audio"]["music_volume"] * 100)
+            sfx = int(self.data["audio"]["sfx_volume"] * 100)
+            self.print(f"Music volume: {music}%")
+            self.print(f"SFX volume: {sfx}%")
+            self.print("Использование: volume <music 0-100> <sfx 0-100>")
 
 
         elif cmd.startswith("volume"):
             try:
                 _, m, s = cmd.split()
-                self.data["audio"]["music_volume"] = max(0, min(int(m) / 100, 1))
-                self.data["audio"]["sfx_volume"] = max(0, min(int(s) / 100, 1))
-                self.signal_bus.emit("log", message="AUDIO SETTINGS UPDATED.")
+                self.data["audio"]["music_volume"] = max(0, min(int(m), 100)) / 100
+                self.data["audio"]["sfx_volume"] = max(0, min(int(s), 100)) / 100
+                self.print("Настройки звука обновлены.")
+                self.signal_bus.emit("upd_sound")
 
             except:
-                self.print("Usage: volume <music 0-1> <sfx 0-1>")
-            self.signal_bus.emit("upd_sound")
-
-
-        else:
-            self.print("Unknown command")
+                self.print("Usage: volume <music 0-100> <sfx 0-100>")
 
 
     def draw(self, surface):

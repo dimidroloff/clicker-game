@@ -31,6 +31,12 @@ class UpgradesWindow(GameWindow):
         self.item_height = 75
         self.build_items()
 
+    def can_work(self):
+        return (
+                self.data["generator_state"] > 0 and
+                self.data["connections"]["upgrades"]
+        )
+
     def build_items(self):
         self.items.clear()
 
@@ -49,6 +55,10 @@ class UpgradesWindow(GameWindow):
         return max(0, content_height - visible_height)
 
     def try_buy(self, key):
+        if not self.can_work():
+            self.signal_bus.emit("sound", name="err")
+            return
+
         upg = self.data["upgrades"][key]
 
         if upg["level"] >= upg["maxLVL"]:
@@ -74,7 +84,16 @@ class UpgradesWindow(GameWindow):
 
 
         # повышаем цену
-        upg["price"] += upg["addToPriceAfterBuy"]
+        upg = self.data["upgrades"][key]
+
+        if key == "rebirth":
+
+            if self.data["coins"] < upg["price"]:
+                self.signal_bus.emit("sound", name="err")
+                return
+
+            self.signal_bus.emit("rebirth")
+            return
 
     def handle_event(self, event):
         super().handle_event(event)
@@ -86,10 +105,24 @@ class UpgradesWindow(GameWindow):
             self.scroll = max(0, min(self.scroll, self.get_max_scroll()))
 
         if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+
+            clip_rect = pygame.Rect(
+                self.rect.x,
+                self.rect.y + 35,
+                self.rect.width,
+                self.rect.height - 35
+            )
+
+            if not clip_rect.collidepoint(event.pos):
+                return
+
             for item in self.items:
                 rect = item.get_rect(self.rect)
+                rect.y -= self.scroll
+
                 if rect.collidepoint(event.pos):
                     self.try_buy(item.key)
+                    break
 
 
     def update(self):
@@ -103,12 +136,29 @@ class UpgradesWindow(GameWindow):
         else:
             self.data["upgrades"]["virus_chance"]["open"] = False
 
+        if self.data["coins"] >= 500:
+            self.data["upgrades"]["rebirth"]["open"] = True
+        else:
+            self.data["upgrades"]["rebirth"]["open"] = False
+
         old_scroll = self.scroll
         self.build_items()
         self.scroll = min(old_scroll, self.get_max_scroll())
 
     def draw(self, surface):
         super().draw(surface)
+        font = pygame.font.SysFont(None, 20)
+
+        if self.can_work():
+            text = font.render("Запитано", True, (0, 255, 0))
+        else:
+            text = font.render("Нет питания", True, (255, 0, 0))
+
+        surface.blit(
+            text,
+            (self.rect.x + 5, self.rect.y + 25)
+        )
+
         if self.rect.collidepoint(pygame.mouse.get_pos()):
             pygame.draw.rect(surface, colors["selected_window"], self.rect, 2)
         clip_rect = pygame.Rect(
@@ -130,7 +180,15 @@ class UpgradesWindow(GameWindow):
             pygame.draw.rect(surface, (40, 40, 40), rect)
 
             # рамка
-            color = (0, 255, 0) if self.data["coins"] >= upg["price"] else (255, 0, 0)
+            if not self.can_work():
+                color = (255, 0, 0)
+
+            elif self.data["coins"] >= upg["price"]:
+                color = (0, 255, 0)
+
+            else:
+                color = (255, 0, 0)
+
             pygame.draw.rect(surface, color, rect, 2)
 
             y = rect.y + 5
