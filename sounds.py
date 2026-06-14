@@ -6,7 +6,7 @@ class AudioManager:
         self.data = data
         self.current_music = None
         self.sounds = {}
-        self.signal_bus = signal_bus
+        self.signal_bus = signal_busp
         self.signal_bus.subscribe("sound", lambda name: self.play_sound(name))
         self.signal_bus.subscribe("upd_sound", self.update_volumes)
 

@@ -35,6 +35,11 @@ rebirth_manager = RebirthManager(
 
 signal_bus.subscribe(
     "rebirth",
+    lambda: events_manager.start_rebirth_event()
+)
+
+signal_bus.subscribe(
+    "do_rebirth",
     lambda: rebirth_manager.do_rebirth()
 )
 
@@ -65,6 +70,11 @@ audio.load_sound("Boom", "resources/Boom.wav")
 audio.load_sound("nopower", "resources/nopower.mp3")
 audio.load_sound("rb", "resources/Rebirth.wav")
 audio.load_sound("click", "resources/click.wav")
+audio.load_sound("metal", "resources/Metal Footsteps.mp3")
+audio.load_sound("glitch", "resources/glich.wav")
+audio.load_sound("Alarm", "resources/ALARM.wav")
+audio.load_sound("plach", "resources/plach.wav")
+
 
 
 audio.play_music("resources/ambient1.mp3")
@@ -98,7 +108,7 @@ try:
                 if data["event"]:
                     signal_bus.emit(
                         "log",
-                        message="WARNING: Вы что то чувствуете"
+                        message="ПРЕДУПРЕЖДЕНИЕ: Вы что-то чувствуете"
                     )
                 else:
                     save_data(data)

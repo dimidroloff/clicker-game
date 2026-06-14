@@ -37,11 +37,11 @@ class GeneratorWindow(GameWindow):
 
     def break_g(self):
         self.breacked = True
-        self.signal_bus.emit("log", message="WARNING: THE GENERATOR IS BROKEN")
+        self.signal_bus.emit("log", message="ОПАСНОСТЬ: Генератор сломан")
 
     def repair_g(self):
         self.breacked = False
-        self.signal_bus.emit("log", message="THE GENERATOR IS FIXED")
+        self.signal_bus.emit("log", message="Генератор пофиксили")
 
 
     def on_click(self):
@@ -51,7 +51,7 @@ class GeneratorWindow(GameWindow):
             # self.signal_bus.emit("log", message="ГЕНЕРАТОР ОБНОВЛЕН")
             self.signal_bus.emit("sound", name="energyclick")
         else:
-            self.signal_bus.emit("log", message="ERR")
+            self.signal_bus.emit("log", message="ОШИЬКА")
             self.signal_bus.emit("sound", name="err")
 
 
